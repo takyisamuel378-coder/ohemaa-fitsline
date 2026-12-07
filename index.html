@@ -91,6 +91,7 @@
     .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
     .product-card:hover .product-image img { transform: scale(1.035); }
     .product-badge { position: absolute; top: 11px; left: 11px; padding: 7px 9px; color: var(--green); background: rgba(255,254,250,.94); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .sold-out-badge { color: #fff; background: #454942; }
     .favorite { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; color: #56574f; background: rgba(255,254,250,.9); font-size: 17px; cursor: pointer; }
     .favorite.active { color: #c75349; }
     .product-info { padding-top: 12px; }
@@ -101,6 +102,7 @@
     .product-size { width: 100%; min-height: 34px; margin-bottom: 8px; padding: 0 8px; border: 1px solid var(--line); background: var(--white); }
     .card-order { width: 100%; min-height: 36px; border: 1px solid var(--line); color: var(--green); background: transparent; font-size: 10px; font-weight: 600; cursor: pointer; transition: all .2s; }
     .card-order:hover { border-color: var(--green); color: #fff; background: var(--green); }
+    .card-order:disabled { border-color: var(--line); color: var(--muted); background: #eeece6; cursor: not-allowed; }
     .empty-state { grid-column: 1 / -1; padding: 60px 20px; color: var(--muted); text-align: center; font-size: 13px; }
 
     .story { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 380px; background: #e9e5d9; }
@@ -144,6 +146,7 @@
     .quantity-control { display: flex; align-items: center; gap: 9px; font-size: 10px; }
     .quantity-control button { width: 21px; height: 21px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
     .remove-item { padding: 4px; border: 0; color: var(--muted); background: transparent; font-size: 9px; cursor: pointer; }
+    .cart-stock-status { color: #a44736; font-size: 10px; }
     .cart-footer { padding-top: 18px; border-top: 1px solid var(--line); }
     .cart-total { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
     .cart-footer .button { width: 100%; }
@@ -376,18 +379,18 @@
 
   <script>
     const products = [
-      { id: 1, name: "Blue Petal Twist Midi", price: 55, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Blue floral print · Twist-front sleeveless midi", image: "assets/blue-petal-twist-midi.jpeg" },
-      { id: 2, name: "Little Black Gathered Dress", price: 65, category: "Dresses", color: "Neutral", label: "New in", sizes: [], detail: "Classic black · Gathered short-sleeve midi", image: "assets/black-gathered-midi.jpeg" },
-      { id: 3, name: "Lilac Ruffle-Shoulder Dress", price: 65, category: "Dresses", color: "Colorful", label: "New in", sizes: [], detail: "Soft lilac · Ruffle-shoulder silhouette", image: "assets/lilac-ruffle-shoulder-dress.jpeg" },
-      { id: 4, name: "Mustard Meadow Midi", price: 60, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Warm floral print · Collared midi dress", image: "assets/mustard-meadow-midi.jpeg" },
-      { id: 5, name: "Ruby Bloom Embroidered Dress", price: 65, category: "Dresses", color: "Colorful", label: "New in", sizes: [], detail: "Red floral embroidery · V-neck midi", image: "assets/ruby-embroidered-dress.jpeg" },
-      { id: 6, name: "Cream Meadow Dress", price: 55, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Dainty print · Square neck with puff sleeves", image: "assets/cream-meadow-midi.jpeg" },
-      { id: 7, name: "Gingham Tie-Back Top", price: 65, category: "Tops", color: "Neutral", label: "New in", sizes: [], detail: "Brown cropped top · Gingham tie-back straps", image: "assets/gingham-tieback-top.jpeg" },
-      { id: 8, name: "Beautiful Butterfly Tee", price: 60, category: "Tops", color: "Neutral", label: "New in", sizes: [], detail: "White graphic tee · Beaded butterfly design", image: "assets/beautiful-graphic-tee.jpeg" },
-      { id: 9, name: "Polka-Dot Ruffle Midi", price: 55, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Monochrome polka dots · Ruffle neckline", image: "assets/polka-dot-ruffle-midi.jpeg" },
-      { id: 10, name: "Blue Lace Occasion Dress", price: 60, category: "Dresses", color: "Colorful", label: "New in", sizes: [], detail: "Pale blue lace · Layered occasion style", image: "assets/blue-lace-occasion-dress.jpeg" },
-      { id: 11, name: "Confetti Day Dress", price: 65, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "White sleeveless dress · Multicolor dot accents", image: "assets/confetti-day-dress.jpeg" },
-      { id: 12, name: "Sage Leaf Shirt Dress", price: 65, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Sage leaf print · Button-front shirt dress", image: "assets/sage-leaf-shirt-dress.jpeg" }
+      { id: 1, name: "Blue Petal Twist Midi", price: 55, category: "Dresses", color: "Print", label: "New in", inStock: true, sizes: [], detail: "Blue floral print · Twist-front sleeveless midi", image: "assets/blue-petal-twist-midi.jpeg" },
+      { id: 2, name: "Little Black Gathered Dress", price: 65, category: "Dresses", color: "Neutral", label: "New in", inStock: true, sizes: [], detail: "Classic black · Gathered short-sleeve midi", image: "assets/black-gathered-midi.jpeg" },
+      { id: 3, name: "Lilac Ruffle-Shoulder Dress", price: 65, category: "Dresses", color: "Colorful", label: "New in", inStock: true, sizes: [], detail: "Soft lilac · Ruffle-shoulder silhouette", image: "assets/lilac-ruffle-shoulder-dress.jpeg" },
+      { id: 4, name: "Mustard Meadow Midi", price: 60, category: "Dresses", color: "Print", label: "New in", inStock: true, sizes: [], detail: "Warm floral print · Collared midi dress", image: "assets/mustard-meadow-midi.jpeg" },
+      { id: 5, name: "Ruby Bloom Embroidered Dress", price: 65, category: "Dresses", color: "Colorful", label: "New in", inStock: true, sizes: [], detail: "Red floral embroidery · V-neck midi", image: "assets/ruby-embroidered-dress.jpeg" },
+      { id: 6, name: "Cream Meadow Dress", price: 55, category: "Dresses", color: "Print", label: "New in", inStock: true, sizes: [], detail: "Dainty print · Square neck with puff sleeves", image: "assets/cream-meadow-midi.jpeg" },
+      { id: 7, name: "Gingham Tie-Back Top", price: 65, category: "Tops", color: "Neutral", label: "New in", inStock: true, sizes: [], detail: "Brown cropped top · Gingham tie-back straps", image: "assets/gingham-tieback-top.jpeg" },
+      { id: 8, name: "Beautiful Butterfly Tee", price: 60, category: "Tops", color: "Neutral", label: "New in", inStock: true, sizes: [], detail: "White graphic tee · Beaded butterfly design", image: "assets/beautiful-graphic-tee.jpeg" },
+      { id: 9, name: "Polka-Dot Ruffle Midi", price: 55, category: "Dresses", color: "Print", label: "New in", inStock: true, sizes: [], detail: "Monochrome polka dots · Ruffle neckline", image: "assets/polka-dot-ruffle-midi.jpeg" },
+      { id: 10, name: "Blue Lace Occasion Dress", price: 60, category: "Dresses", color: "Colorful", label: "New in", inStock: true, sizes: [], detail: "Pale blue lace · Layered occasion style", image: "assets/blue-lace-occasion-dress.jpeg" },
+      { id: 11, name: "Confetti Day Dress", price: 65, category: "Dresses", color: "Print", label: "New in", inStock: true, sizes: [], detail: "White sleeveless dress · Multicolor dot accents", image: "assets/confetti-day-dress.jpeg" },
+      { id: 12, name: "Sage Leaf Shirt Dress", price: 65, category: "Dresses", color: "Print", label: "New in", inStock: true, sizes: [], detail: "Sage leaf print · Button-front shirt dress", image: "assets/sage-leaf-shirt-dress.jpeg" }
     ];
 
     const money = amount => `GH₵${Number(amount).toLocaleString("en-GH")}`;
@@ -417,19 +420,19 @@
         <article class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.name}" loading="lazy">
-            ${product.label ? `<span class="product-badge">${product.label}</span>` : ""}
+            ${product.inStock ? (product.label ? `<span class="product-badge">${product.label}</span>` : "") : `<span class="product-badge sold-out-badge">Sold out</span>`}
             <button type="button" class="favorite" data-favorite="${product.id}" aria-label="Save ${product.name} to favorites" aria-pressed="false">♡</button>
           </div>
           <div class="product-info">
             <div class="product-name-row"><h3 class="product-name">${product.name}</h3><span class="product-price">${money(product.price)}</span></div>
             <p class="product-detail">${product.detail}</p>
             <label class="sr-only" for="size-${product.id}">Choose a size for ${product.name}</label>
-            <select class="sort-select product-size" id="size-${product.id}" aria-label="Choose a size for ${product.name}">
+            <select class="sort-select product-size" id="size-${product.id}" aria-label="Choose a size for ${product.name}" ${product.inStock ? "" : "disabled"}>
               ${product.sizes.length
                 ? `<option value="">Choose size</option>${product.sizes.map(size => `<option value="${size}" ${selectedSize === size ? "selected" : ""}>${size}</option>`).join("")}`
                 : `<option value="Ask on WhatsApp">Ask us to confirm available sizes</option>`}
             </select>
-            <button class="card-order" type="button" data-add="${product.id}">Add to bag <span aria-hidden="true">+</span></button>
+            <button class="card-order" type="button" data-add="${product.id}" ${product.inStock ? "" : "disabled"}>${product.inStock ? "Add to bag" : "Sold out"} <span aria-hidden="true">${product.inStock ? "+" : ""}</span></button>
           </div>
         </article>`).join("") : `<div class="empty-state">${emptyState}</div>`;
     }
@@ -449,6 +452,10 @@
 
     function addToCart(productId, size) {
       const product = products.find(item => item.id === productId);
+      if (!product || !product.inStock) {
+        showToast("This piece is sold out.");
+        return;
+      }
       const existing = cart.find(item => item.id === productId && item.size === size);
       if (existing) existing.quantity += 1;
       else cart.push({ id: productId, size, quantity: 1 });
@@ -459,16 +466,23 @@
     function renderCart() {
       const count = cart.reduce((total, item) => total + item.quantity, 0);
       const subtotal = cart.reduce((total, item) => total + products.find(product => product.id === item.id).price * item.quantity, 0);
+      const hasSoldOutItem = cart.some(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return !product || !product.inStock;
+      });
       document.getElementById("bag-count").textContent = count;
       document.getElementById("cart-title-count").textContent = count ? `(${count})` : "";
       document.getElementById("cart-total").textContent = money(subtotal);
-      document.getElementById("checkout-button").disabled = !count;
+      document.getElementById("checkout-button").disabled = !count || hasSoldOutItem;
+      document.querySelector(".cart-footer .cart-footnote").textContent = hasSoldOutItem
+        ? "Remove sold-out pieces from your bag before checkout."
+        : "Delivery is arranged after your order. We'll confirm the details with you.";
       document.getElementById("cart-items").innerHTML = count ? cart.map(item => {
         const product = products.find(entry => entry.id === item.id);
         return `<div class="cart-item">
           <img src="${product.image}" alt="">
-          <div><h3>${product.name}</h3><p>${item.size === "Ask on WhatsApp" ? "Confirm available size · " : `Size ${item.size} · `}${money(product.price)}</p>
-            <div class="quantity-control"><button type="button" data-quantity="-1" data-id="${item.id}" data-size="${item.size}" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" data-id="${item.id}" data-size="${item.size}" aria-label="Increase quantity">+</button></div>
+          <div><h3>${product.name}</h3><p>${product.inStock ? (item.size === "Ask on WhatsApp" ? "Confirm available size · " : `Size ${item.size} · `) : "Sold out · "}${money(product.price)}</p>
+            ${product.inStock ? `<div class="quantity-control"><button type="button" data-quantity="-1" data-id="${item.id}" data-size="${item.size}" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" data-id="${item.id}" data-size="${item.size}" aria-label="Increase quantity">+</button></div>` : `<span class="cart-stock-status">Remove this item to continue.</span>`}
           </div>
           <button type="button" class="remove-item" data-remove="${item.id}" data-size="${item.size}">Remove</button>
         </div>`;
@@ -487,6 +501,13 @@
     }
     function openCheckout() {
       if (!cart.length) return;
+      if (cart.some(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return !product || !product.inStock;
+      })) {
+        showToast("Remove sold-out pieces from your bag before checkout.");
+        return;
+      }
       closeCart();
       const summary = cart.map(item => {
         const product = products.find(entry => entry.id === item.id);
