@@ -268,7 +268,7 @@
     <section class="shop-section" id="shop" aria-labelledby="shop-heading">
       <div class="section-heading">
         <div><p class="eyebrow">The feel-good edit</p><h2 id="shop-heading">Find your new favorite</h2></div>
-        <p class="section-caption">Easy-to-love pieces, chosen to mix, match, and make your own.</p>
+        <p class="section-caption">Shop the latest pieces, then message us to confirm your available size.</p>
       </div>
       <div class="shop-layout">
         <aside class="filters" aria-label="Filter products">
@@ -376,18 +376,22 @@
 
   <script>
     const products = [
-      { id: 1, name: "Sunday Best Midi", price: 285, category: "Dresses", color: "Print", label: "Bestseller", sizes: ["S","M","L","XL"], detail: "Soft cotton · An easy day dress", image: "photo-1595777457583-95e059d581b8" },
-      { id: 2, name: "The Everyday Shirt", price: 195, category: "Tops", color: "Neutral", label: "New in", sizes: ["XS","S","M","L"], detail: "Lightweight linen blend · Relaxed fit", image: "photo-1598554747436-c9293d6a588f" },
-      { id: 3, name: "Golden Hour Set", price: 340, category: "Sets", color: "Colorful", label: "Just arrived", sizes: ["S","M","L","XL"], detail: "Two-piece set · Made to mix & match", image: "photo-1539109136881-3be0616acf4b" },
-      { id: 4, name: "Soft Landing Trousers", price: 225, category: "Tops", color: "Neutral", label: "", sizes: ["XS","S","M","L","XL"], detail: "Easy wide leg · Pockets included", image: "photo-1506629905607-d9c36b3f09d5" },
-      { id: 5, name: "Little Occasion Dress", price: 310, category: "Dresses", color: "Colorful", label: "New in", sizes: ["S","M","L"], detail: "A little dressed up · Still all you", image: "photo-1566174053879-31528523f8ae" },
-      { id: 6, name: "Weekend Knit Top", price: 180, category: "Tops", color: "Neutral", label: "", sizes: ["XS","S","M","L","XL"], detail: "Soft-touch knit · Your everyday layer", image: "photo-1576566588028-4147f3842f27" },
-      { id: 7, name: "The Easy Co-ord", price: 365, category: "Sets", color: "Print", label: "Feel-good find", sizes: ["S","M","L","XL"], detail: "A ready-made outfit · All-day comfort", image: "photo-1529139574466-a303027c1d8b" },
-      { id: 8, name: "Sunday Brunch Dress", price: 295, category: "Dresses", color: "Neutral", label: "", sizes: ["XS","S","M","L"], detail: "Flowy midi length · Pockets for good measure", image: "photo-1496747611176-843222e1e57c" }
+      { id: 1, name: "Blue Petal Twist Midi", price: 55, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Blue floral print · Twist-front sleeveless midi", image: "assets/blue-petal-twist-midi.jpeg" },
+      { id: 2, name: "Little Black Gathered Dress", price: 65, category: "Dresses", color: "Neutral", label: "New in", sizes: [], detail: "Classic black · Gathered short-sleeve midi", image: "assets/black-gathered-midi.jpeg" },
+      { id: 3, name: "Lilac Ruffle-Shoulder Dress", price: 65, category: "Dresses", color: "Colorful", label: "New in", sizes: [], detail: "Soft lilac · Ruffle-shoulder silhouette", image: "assets/lilac-ruffle-shoulder-dress.jpeg" },
+      { id: 4, name: "Mustard Meadow Midi", price: 60, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Warm floral print · Collared midi dress", image: "assets/mustard-meadow-midi.jpeg" },
+      { id: 5, name: "Ruby Bloom Embroidered Dress", price: 65, category: "Dresses", color: "Colorful", label: "New in", sizes: [], detail: "Red floral embroidery · V-neck midi", image: "assets/ruby-embroidered-dress.jpeg" },
+      { id: 6, name: "Cream Meadow Dress", price: 55, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Dainty print · Square neck with puff sleeves", image: "assets/cream-meadow-midi.jpeg" },
+      { id: 7, name: "Gingham Tie-Back Top", price: 65, category: "Tops", color: "Neutral", label: "New in", sizes: [], detail: "Brown cropped top · Gingham tie-back straps", image: "assets/gingham-tieback-top.jpeg" },
+      { id: 8, name: "Beautiful Butterfly Tee", price: 60, category: "Tops", color: "Neutral", label: "New in", sizes: [], detail: "White graphic tee · Beaded butterfly design", image: "assets/beautiful-graphic-tee.jpeg" },
+      { id: 9, name: "Polka-Dot Ruffle Midi", price: 55, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Monochrome polka dots · Ruffle neckline", image: "assets/polka-dot-ruffle-midi.jpeg" },
+      { id: 10, name: "Blue Lace Occasion Dress", price: 60, category: "Dresses", color: "Colorful", label: "New in", sizes: [], detail: "Pale blue lace · Layered occasion style", image: "assets/blue-lace-occasion-dress.jpeg" },
+      { id: 11, name: "Confetti Day Dress", price: 65, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "White sleeveless dress · Multicolor dot accents", image: "assets/confetti-day-dress.jpeg" },
+      { id: 12, name: "Sage Leaf Shirt Dress", price: 65, category: "Dresses", color: "Print", label: "New in", sizes: [], detail: "Sage leaf print · Button-front shirt dress", image: "assets/sage-leaf-shirt-dress.jpeg" }
     ];
 
     const money = amount => `GH₵${Number(amount).toLocaleString("en-GH")}`;
-    let cart = JSON.parse(localStorage.getItem("ohemaa-cart") || "[]");
+    let cart = JSON.parse(localStorage.getItem("ohemaa-cart-v2") || "[]");
     let selectedSize = "";
     let toastTimer;
     const grid = document.getElementById("product-grid");
@@ -406,10 +410,13 @@
       if (sort === "price-high") filtered.sort((a,b) => b.price - a.price);
       if (sort === "name") filtered.sort((a,b) => a.name.localeCompare(b.name));
       document.getElementById("product-count").textContent = `${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"} to love`;
+      const emptyState = size
+        ? `No pieces currently list size ${size}. <a href="https://wa.me/233550656094" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp to check availability.</a>`
+        : "No pieces match those filters yet. Try another style.";
       grid.innerHTML = filtered.length ? filtered.map(product => `
         <article class="product-card">
           <div class="product-image">
-            <img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80" alt="${product.name}" loading="lazy">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
             ${product.label ? `<span class="product-badge">${product.label}</span>` : ""}
             <button type="button" class="favorite" data-favorite="${product.id}" aria-label="Save ${product.name} to favorites" aria-pressed="false">♡</button>
           </div>
@@ -418,16 +425,17 @@
             <p class="product-detail">${product.detail}</p>
             <label class="sr-only" for="size-${product.id}">Choose a size for ${product.name}</label>
             <select class="sort-select product-size" id="size-${product.id}" aria-label="Choose a size for ${product.name}">
-              <option value="">Choose size</option>
-              ${product.sizes.map(size => `<option value="${size}" ${selectedSize === size ? "selected" : ""}>${size}</option>`).join("")}
+              ${product.sizes.length
+                ? `<option value="">Choose size</option>${product.sizes.map(size => `<option value="${size}" ${selectedSize === size ? "selected" : ""}>${size}</option>`).join("")}`
+                : `<option value="Ask on WhatsApp">Ask us to confirm available sizes</option>`}
             </select>
             <button class="card-order" type="button" data-add="${product.id}">Add to bag <span aria-hidden="true">+</span></button>
           </div>
-        </article>`).join("") : `<div class="empty-state">No pieces match those filters yet. Try another size or style.</div>`;
+        </article>`).join("") : `<div class="empty-state">${emptyState}</div>`;
     }
 
     function saveCart() {
-      localStorage.setItem("ohemaa-cart", JSON.stringify(cart));
+      localStorage.setItem("ohemaa-cart-v2", JSON.stringify(cart));
       renderCart();
     }
 
@@ -458,8 +466,8 @@
       document.getElementById("cart-items").innerHTML = count ? cart.map(item => {
         const product = products.find(entry => entry.id === item.id);
         return `<div class="cart-item">
-          <img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=180&q=75" alt="">
-          <div><h3>${product.name}</h3><p>Size ${item.size} · ${money(product.price)}</p>
+          <img src="${product.image}" alt="">
+          <div><h3>${product.name}</h3><p>${item.size === "Ask on WhatsApp" ? "Confirm available size · " : `Size ${item.size} · `}${money(product.price)}</p>
             <div class="quantity-control"><button type="button" data-quantity="-1" data-id="${item.id}" data-size="${item.size}" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" data-id="${item.id}" data-size="${item.size}" aria-label="Increase quantity">+</button></div>
           </div>
           <button type="button" class="remove-item" data-remove="${item.id}" data-size="${item.size}">Remove</button>
